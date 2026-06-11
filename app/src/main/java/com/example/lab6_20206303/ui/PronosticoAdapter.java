@@ -41,29 +41,32 @@ public class PronosticoAdapter extends RecyclerView.Adapter<PronosticoAdapter.Vi
         Pronostico p = pronosticos.get(position);
         holder.binding.textViewPartida.setText(p.getSeleccionA() + " vs " + p.getSeleccionB());
         holder.binding.textViewFecha.setText("Fecha: " + p.getFechaPartido());
-        holder.binding.textViewResultado.setText("Resultado Pronosticado: " + p.getGolesA() + " - " + p.getGolesB());
+        holder.binding.textViewResultado.setText(p.getGolesA() + " - " + p.getGolesB());
         holder.binding.textViewEstado.setText(p.getEstado());
 
+        // Colores para los estados
+        int color;
         switch (p.getEstado()) {
             case "Acertado":
-                holder.binding.textViewEstado.setBackgroundColor(Color.GREEN);
+                color = Color.parseColor("#4CAF50"); // Verde
                 break;
             case "Fallado":
-                holder.binding.textViewEstado.setBackgroundColor(Color.RED);
+                color = Color.parseColor("#F44336"); // Rojo
                 break;
             default:
-                holder.binding.textViewEstado.setBackgroundColor(Color.GRAY);
+                color = Color.parseColor("#FFC107"); // Ámbar/Amarillo para Pendiente
                 break;
         }
+        ((com.google.android.material.card.MaterialCardView) holder.binding.textViewEstado.getParent()).setCardBackgroundColor(color);
 
         holder.binding.btnEdit.setOnClickListener(v -> listener.onEdit(p));
         holder.binding.btnDelete.setOnClickListener(v -> listener.onDelete(p));
 
         if (!"Pendiente".equals(p.getEstado())) {
-            holder.binding.btnEdit.setAlpha(0.5f);
+            holder.binding.btnEdit.setVisibility(View.GONE);
             holder.binding.btnDelete.setVisibility(View.GONE);
         } else {
-            holder.binding.btnEdit.setAlpha(1.0f);
+            holder.binding.btnEdit.setVisibility(View.VISIBLE);
             holder.binding.btnDelete.setVisibility(View.VISIBLE);
         }
     }

@@ -66,7 +66,10 @@ public class EstadisticasFragment extends Fragment {
                 }
 
                 updateChart(acertados, fallados, pendientes);
-                binding.textViewTotal.setText("Total de pronósticos: " + total);
+                binding.tvTotalCount.setText(String.valueOf(total));
+                binding.tvAcertadoCount.setText(String.valueOf(acertados));
+                binding.tvFalladoCount.setText(String.valueOf(fallados));
+                binding.tvPendienteCount.setText(String.valueOf(pendientes));
             }
 
             @Override
@@ -77,19 +80,34 @@ public class EstadisticasFragment extends Fragment {
 
     private void updateChart(int acertados, int fallados, int pendientes) {
         List<PieEntry> entries = new ArrayList<>();
-        if (acertados > 0) entries.add(new PieEntry(acertados, "Acertados"));
-        if (fallados > 0) entries.add(new PieEntry(fallados, "Fallados"));
-        if (pendientes > 0) entries.add(new PieEntry(pendientes, "Pendientes"));
+        List<Integer> colors = new ArrayList<>();
 
-        PieDataSet dataSet = new PieDataSet(entries, "Resultados");
-        dataSet.setColors(new int[]{Color.GREEN, Color.RED, Color.GRAY});
+        if (acertados > 0) {
+            entries.add(new PieEntry(acertados, "Acertados"));
+            colors.add(Color.parseColor("#4CAF50")); // Verde
+        }
+        if (fallados > 0) {
+            entries.add(new PieEntry(fallados, "Fallados"));
+            colors.add(Color.parseColor("#F44336")); // Rojo
+        }
+        if (pendientes > 0) {
+            entries.add(new PieEntry(pendientes, "Pendientes"));
+            colors.add(Color.parseColor("#FFC107")); // Amarillo
+        }
+
+        PieDataSet dataSet = new PieDataSet(entries, "");
+        dataSet.setColors(colors);
         dataSet.setValueTextColor(Color.WHITE);
-        dataSet.setValueTextSize(14f);
+        dataSet.setValueTextSize(16f);
+        dataSet.setSliceSpace(3f);
 
         PieData pieData = new PieData(dataSet);
         binding.pieChart.setData(pieData);
         binding.pieChart.getDescription().setEnabled(false);
-        binding.pieChart.setCenterText("Pronósticos");
+        binding.pieChart.getLegend().setEnabled(true);
+        binding.pieChart.setHoleRadius(40f);
+        binding.pieChart.setTransparentCircleRadius(45f);
+        binding.pieChart.setDrawEntryLabels(false);
         binding.pieChart.animateY(1000);
         binding.pieChart.invalidate();
     }

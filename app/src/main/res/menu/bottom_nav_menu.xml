@@ -6,7 +6,7 @@
         android:title="Mis Pronósticos" />
     <item
         android:id="@+id/estadisticasFragment"
-        android:icon="@android:drawable/ic_menu_report_details"
+        android:icon="@android:drawable/ic_menu_info_details"
         android:title="Estadísticas" />
     <item
         android:id="@+id/cerrarSesion"

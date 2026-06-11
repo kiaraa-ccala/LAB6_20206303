@@ -48,18 +48,14 @@ public class AddEditPronosticoActivity extends AppCompatActivity {
         binding.etGolesA.setText(String.valueOf(pronosticoToEdit.getGolesA()));
         binding.etGolesB.setText(String.valueOf(pronosticoToEdit.getGolesB()));
 
-        binding.tvEstadoLabel.setVisibility(View.VISIBLE);
-        binding.spinnerEstado.setVisibility(View.VISIBLE);
+        // Mostrar selector de estado en modo edición
+        binding.tilEstado.setVisibility(View.VISIBLE);
+        binding.tvInfoEstado.setVisibility(View.GONE);
 
         String[] estados = {"Pendiente", "Acertado", "Fallado"};
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, estados);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, estados);
         binding.spinnerEstado.setAdapter(adapter);
-
-        int selection = 0;
-        if ("Acertado".equals(pronosticoToEdit.getEstado())) selection = 1;
-        else if ("Fallado".equals(pronosticoToEdit.getEstado())) selection = 2;
-        binding.spinnerEstado.setSelection(selection);
+        binding.spinnerEstado.setText(pronosticoToEdit.getEstado(), false);
 
         if (!"Pendiente".equals(pronosticoToEdit.getEstado())) {
             lockFields();
@@ -117,7 +113,8 @@ public class AddEditPronosticoActivity extends AppCompatActivity {
             pronosticoToEdit.setFechaPartido(fecha);
             pronosticoToEdit.setGolesA(golesA);
             pronosticoToEdit.setGolesB(golesB);
-            pronosticoToEdit.setEstado(binding.spinnerEstado.getSelectedItem().toString());
+            // CORRECCIÓN: Usar getText() para AutoCompleteTextView
+            pronosticoToEdit.setEstado(binding.spinnerEstado.getText().toString());
 
             mDatabase.child(pronosticoToEdit.getId()).setValue(pronosticoToEdit)
                     .addOnSuccessListener(aVoid -> {
